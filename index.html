@@ -67,7 +67,6 @@ header{
   text-align:center;
   transition:.3s ease;
   box-shadow:0 2px 8px rgba(0,0,0,.08);
-  gap:5px;
 }
 
 .dashboard-icon{
@@ -86,8 +85,15 @@ body.dark .dashboard-tile{
 
 .tile{
   background:#faf7f2;
-  padding:14px;
+  padding:18px;
   border-radius:10px;
+  margin-bottom:8px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;
 }
 
 .metric{
