@@ -51,10 +51,36 @@ header{
   box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
-.grid{
+.dashboard-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:12px;
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+  gap:15px;
+}
+
+.dashboard-tile{
+  text-decoration:none;
+  color:inherit;
+  background:#faf7f2;
+  border-radius:12px;
+  padding:20px;
+  text-align:center;
+  transition:.3s ease;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.dashboard-icon{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+.dashboard-tile:hover{
+  transform:translateY(-6px);
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+body.dark .dashboard-tile{
+  background:#363636;
 }
 
 .tile{
@@ -170,11 +196,23 @@ body.dark .nav-pill{
 body.dark .metric-value{
   color:#d8b08a;
 }
-
+  
 @media(max-width:768px){
 
   .grid{
     grid-template-columns:1fr;
+  }
+
+  .dashboard-grid{
+    grid-template-columns:1fr;
+  }
+
+  .dashboard-tile{
+    padding:24px;
+  }
+
+  .dashboard-icon{
+    font-size:2.5rem;
   }
 
 }
@@ -197,16 +235,45 @@ body.dark .metric-value{
 <div class="container">
 
 <div class="card">
-<h3>🚀 Quick Access</h3>
+<div class="card">
 
-<a href="#calculator" class="nav-pill">Calculator</a>
-<a href="#search" class="nav-pill">Bean Search</a>
-<a href="#timer" class="nav-pill">Timer</a>
-<a href="#flavour" class="nav-pill">Flavour</a>
-<a href="#scorecard" class="nav-pill">Scorecard</a>
-<a href="#recipes" class="nav-pill">Recipes</a>
+<h2>🚀 Dashboard</h2>
+
+<div class="dashboard-grid">
+
+<a href="#calculator" class="dashboard-tile">
+<div class="dashboard-icon">⚖️</div>
+<h3>Brew Calculator</h3>
+<p>Ratios & Yield</p>
+</a>
+
+<a href="#search" class="dashboard-tile">
+<div class="dashboard-icon">🔍</div>
+<h3>Bean Search</h3>
+<p>Origins & Notes</p>
+</a>
+
+<a href="#timer" class="dashboard-tile">
+<div class="dashboard-icon">⏱️</div>
+<h3>Brew Timer</h3>
+<p>V60 Workflow</p>
+</a>
+
+<a href="#scorecard" class="dashboard-tile">
+<div class="dashboard-icon">📝</div>
+<h3>Scorecard</h3>
+<p>Taste Assessment</p>
+</a>
+
+<a href="#recipes" class="dashboard-tile">
+<div class="dashboard-icon">📖</div>
+<h3>Recipes</h3>
+<p>Brewing Guides</p>
+</a>
+
 </div>
 
+</div>
 <div class="card" id="calculator">
 
 <h2>☕ Brew Calculator</h2>
@@ -425,10 +492,24 @@ Floral • Citrus • Sweet
 
 <div class="tile">
 
+<h3>v2.6.4</h3>
+
+<ul>
+<li>Dashboard quick access cards</li>
+<li>Hover animations</li>
+<li>Improved mobile navigation</li>
+<li>Modern card-based layout</li>
+<li>Enhanced user experience</li>
+</ul>
+
+</div>
+
+<div class="tile">
+
 <h3>v2.6.3</h3>
 
 <ul>
-<li>Printable tasting scorecard updated to print only assessment</li>
+<li>Printable tasting scorecard updated to print assessment only</li>
 
 </ul>
 
@@ -480,7 +561,7 @@ Floral • Citrus • Sweet
 
 <footer>
 <span class="version-badge">
-221 Brews Brew Lab · v2.6.3
+221 Brews Brew Lab · v2.6.4
 </span>
 </footer>
 
