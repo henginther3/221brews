@@ -133,4 +133,574 @@ input[type="range"]{
   position:fixed;
   right:18px;
   bottom:18px;
-  z-
+  z-index:999;
+  border:none;
+  background:var(--coffee);
+  color:white;
+  border-radius:30px;
+  padding:12px 16px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+
+footer{
+  text-align:center;
+  padding:24px;
+}
+
+.version-badge{
+  background:var(--coffee);
+  color:white;
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:bold;
+}
+
+body.dark{
+  --bg:#1b1b1b;
+  --card:#292929;
+  --text:#f2f2f2;
+}
+
+body.dark .tile{
+  background:#363636;
+}
+
+body.dark .badge{
+  background:#4b4b4b;
+}
+
+body.dark .nav-pill{
+  background:#444;
+  color:white;
+}
+
+body.dark .metric-value{
+  color:#d8b08a;
+}
+
+@media (max-width:768px){
+
+  header{
+    padding:18px;
+  }
+
+  header h1{
+    font-size:1.8rem;
+  }
+
+  .grid{
+    grid-template-columns:1fr;
+  }
+
+  .btn{
+    width:100%;
+    margin:6px 0;
+  }
+
+  .card{
+    padding:16px;
+  }
+
+  .metric-value{
+    font-size:1.8rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>☕ 221 Brews</h1>
+
+<div class="subtitle">
+Brew Lab
+</div>
+
+<p>Explore • Taste • Brew</p>
+
+</header>
+
+<button id="themeToggle" class="theme-btn">
+🌙 Dark Mode
+</button>
+
+<div class="container">
+
+<div class="card">
+<h3>🚀 Quick Access</h3>
+
+<a href="#calculator" class="nav-pill">Calculator</a>
+<a href="#flavour" class="nav-pill">Flavour Wheel</a>
+<a href="#varietals" class="nav-pill">Varietals</a>
+<a href="#processing" class="nav-pill">Processing</a>
+<a href="#recipes" class="nav-pill">Recipes</a>
+<a href="#troubleshoot" class="nav-pill">Troubleshoot</a>
+
+</div>
+
+
+<div class="card" id="calculator">
+
+<h2>☕ Brew Calculator (1:16.7)</h2>
+
+<input
+type="range"
+min="10"
+max="40"
+value="15"
+id="dose">
+
+<div class="grid">
+
+<div class="tile metric">
+<h3>Dose</h3>
+<div id="doseVal" class="metric-value">15g</div>
+</div>
+
+<div class="tile metric">
+<h3>Water</h3>
+<div id="yieldVal" class="metric-value">251g</div>
+</div>
+
+<div class="tile metric">
+<h3>Bloom</h3>
+<div id="bloomVal" class="metric-value">45g</div>
+</div>
+
+</div>
+
+<p>
+<strong>Temperature:</strong> 92–94°C<br>
+<strong>Grind:</strong> Medium-Fine<br>
+<strong>Ratio:</strong> 1 : 16.7
+</p>
+
+</div>
+
+
+<div class="card" id="flavour">
+
+<h2>🎯 Interactive Flavour Explorer</h2>
+
+<div id="lvl1"></div>
+
+<hr>
+
+<div id="lvl2"></div>
+
+<hr>
+
+<div id="lvl3"></div>
+
+<div id="profile" style="margin-top:15px;"></div>
+
+</div>
+
+
+<div class="card" id="varietals">
+
+<h2>🌱 Coffee Varietals</h2>
+
+<div class="grid">
+
+<div class="tile">
+<h3>Geisha</h3>
+🌸 Jasmine<br>
+🍋 Bergamot<br>
+🍑 Stone Fruit<br>
+💡 Light body, high clarity
+</div>
+
+<div class="tile">
+<h3>SL28</h3>
+🫐 Blackcurrant<br>
+🍓 Berry<br>
+⚡ Bright acidity
+</div>
+
+<div class="tile">
+<h3>Bourbon</h3>
+🍒 Red Fruit<br>
+🍯 Caramel<br>
+🍫 Chocolate
+</div>
+
+<div class="tile">
+<h3>Typica</h3>
+🌸 Floral<br>
+🍯 Sweet<br>
+🍋 Citrus
+</div>
+
+<div class="tile">
+<h3>Caturra</h3>
+🍊 Citrus<br>
+🍮 Caramel<br>
+⚖️ Balanced
+</div>
+
+<div class="tile">
+<h3>Pacamara</h3>
+🥭 Tropical Fruit<br>
+🍍 Pineapple<br>
+🌺 Complex Cup
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card" id="processing">
+
+<h2>⚙️ Processing Methods</h2>
+
+<div class="grid">
+
+<div class="tile">
+<h3>Washed</h3>
+Clean • Bright • Transparent<br><br>
+Sweetness ★★★<br>
+Acidity ★★★★★<br>
+Body ★★
+</div>
+
+<div class="tile">
+<h3>Natural</h3>
+Fruit Forward • Sweet<br><br>
+Sweetness ★★★★★<br>
+Body ★★★★★
+</div>
+
+<div class="tile">
+<h3>Honey</h3>
+Sweet • Balanced<br><br>
+Sweetness ★★★★<br>
+Acidity ★★★★
+</div>
+
+<div class="tile">
+<h3>Anaerobic</h3>
+Winey • Tropical • Complex
+</div>
+
+<div class="tile">
+<h3>Carbonic Maceration</h3>
+Jammy • Fruit Bomb • Experimental
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card" id="recipes">
+
+<h2>📖 V60 Recipe Library</h2>
+
+<div class="grid">
+
+<div class="tile">
+<h3>Beginner</h3>
+15g → 250g<br>
+45g Bloom<br>
+92°C<br>
+2:30–3:00<br><br>
+✅ Balanced
+</div>
+
+<div class="tile">
+<h3>Light Roast</h3>
+15g → 255g<br>
+94°C<br>
+Floral & Citrus
+</div>
+
+<div class="tile">
+<h3>Sweet Profile</h3>
+18g → 300g<br>
+91°C<br>
+Chocolate & Caramel
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card" id="troubleshoot">
+
+<h2>🧪 Extraction Troubleshooter</h2>
+
+<div class="grid">
+
+<div class="tile">
+<h3>Sour</h3>
+Grind finer<br>
+Increase temperature<br>
+Pour slower
+</div>
+
+<div class="tile">
+<h3>Bitter</h3>
+Grind coarser<br>
+Lower temperature<br>
+Pour faster
+</div>
+
+<div class="tile">
+<h3>Weak</h3>
+Increase dose<br>
+Grind finer
+</div>
+
+<div class="tile">
+<h3>Harsh</h3>
+Reduce extraction time<br>
+Lower temperature
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<details>
+
+<summary style="cursor:pointer;font-weight:bold;">
+📋 Release Notes & Version History
+</summary>
+
+<div style="margin-top:16px;">
+
+<div class="tile">
+<h3>v2.2.0 — Mobile UX Overhaul</h3>
+<ul>
+<li>Added quick navigation menu</li>
+<li>Improved mobile responsiveness</li>
+<li>Larger touch-friendly buttons</li>
+<li>Floating dark mode toggle</li>
+<li>Enhanced calculator layout</li>
+<li>Improved readability on phones</li>
+</ul>
+</div>
+
+<div class="tile">
+<h3>v2.1.2 — Dark Mode Release</h3>
+<ul>
+<li>Added dark mode toggle</li>
+<li>Added theme persistence</li>
+<li>Added footer version badge</li>
+</ul>
+</div>
+
+<div class="tile">
+<h3>v2.1.1 — Branding Update</h3>
+<ul>
+<li>Renamed to 221 Brews Brew Lab</li>
+<li>Added release notes</li>
+</ul>
+</div>
+
+<div class="tile">
+<h3>v2.1.0 — Initial Interactive Workshop Release</h3>
+<ul>
+<li>Interactive flavour explorer</li>
+<li>Coffee varietal cards</li>
+<li>Processing method cards</li>
+<li>V60 recipe library</li>
+<li>Extraction troubleshooting</li>
+</ul>
+</div>
+
+</div>
+
+</details>
+
+</div>
+
+</div>
+
+<footer>
+
+<span class="version-badge">
+221 Brews Brew Lab · v2.2.0
+</span>
+
+</footer>
+
+<script>
+
+const wheel = {
+
+  Fruity:{
+    Berry:[
+      'Blackberry',
+      'Raspberry',
+      'Blueberry',
+      'Strawberry'
+    ],
+    'Citrus Fruit':[
+      'Grapefruit',
+      'Orange',
+      'Lemon',
+      'Lime'
+    ],
+    'Other Fruit':[
+      'Apple',
+      'Pear',
+      'Peach',
+      'Pineapple'
+    ]
+  },
+
+  Floral:{
+    'Floral Notes':[
+      'Chamomile',
+      'Rose',
+      'Jasmine'
+    ]
+  },
+
+  Sweet:{
+    'Brown Sugar':[
+      'Honey',
+      'Molasses',
+      'Maple Syrup'
+    ],
+    Nutty:[
+      'Almond',
+      'Hazelnut',
+      'Peanut'
+    ],
+    Cocoa:[
+      'Chocolate',
+      'Dark Chocolate'
+    ]
+  },
+
+  Spices:{
+    'Brown Spice':[
+      'Cinnamon',
+      'Clove',
+      'Nutmeg'
+    ]
+  },
+
+  'Green & Vegetative':{
+    Vegetative:[
+      'Fresh',
+      'Peapod',
+      'Hay'
+    ]
+  },
+
+  Roasted:{
+    Burnt:[
+      'Smoky',
+      'Ashy'
+    ]
+  }
+};
+
+const lvl1=document.getElementById('lvl1');
+const lvl2=document.getElementById('lvl2');
+const lvl3=document.getElementById('lvl3');
+
+Object.keys(wheel).forEach(category=>{
+  lvl1.innerHTML +=
+  `<button class="btn" onclick="showLevel2('${category}')">${category}</button>`;
+});
+
+function showLevel2(category){
+
+  lvl2.innerHTML='';
+  lvl3.innerHTML='';
+
+  Object.keys(wheel[category]).forEach(subcategory=>{
+
+    lvl2.innerHTML +=
+    `<button class="btn" onclick="showLevel3('${category}','${subcategory}')">${subcategory}</button>`;
+
+  });
+}
+
+function showLevel3(category,subcategory){
+
+  lvl3.innerHTML='';
+
+  wheel[category][subcategory].forEach(note=>{
+
+    lvl3.innerHTML +=
+    `<span class="badge">${note}</span>`;
+
+  });
+
+  let profile='';
+
+  if(category==='Fruity'){
+    profile='Likely Origins: Ethiopia, Kenya<br>Likely Varietals: Geisha, SL28<br>Common Processing: Washed';
+  }
+
+  if(category==='Floral'){
+    profile='Likely Varietals: Geisha, Typica';
+  }
+
+  if(category==='Sweet'){
+    profile='Likely Varietals: Bourbon, Caturra';
+  }
+
+  document.getElementById('profile').innerHTML =
+  '<h3>Coffee Profile</h3>'+profile;
+}
+
+const dose=document.getElementById('dose');
+
+function updateCalculator(){
+
+  const d=Number(dose.value);
+
+  document.getElementById('doseVal').innerText=d+'g';
+
+  document.getElementById('yieldVal').innerText=
+    Math.round(d*16.7)+'g';
+
+  document.getElementById('bloomVal').innerText=
+    Math.round(d*3)+'g';
+}
+
+dose.addEventListener('input',updateCalculator);
+updateCalculator();
+
+const toggle=document.getElementById('themeToggle');
+
+if(localStorage.getItem('theme')==='dark'){
+  document.body.classList.add('dark');
+  toggle.textContent='☀️ Light Mode';
+}
+
+toggle.addEventListener('click',()=>{
+
+  document.body.classList.toggle('dark');
+
+  if(document.body.classList.contains('dark')){
+    localStorage.setItem('theme','dark');
+    toggle.textContent='☀️ Light Mode';
+  }
+  else{
+    localStorage.setItem('theme','light');
+    toggle.textContent='🌙 Dark Mode';
+  }
+
+});
+
+</script>
+
+</body>
+</html>
