@@ -389,7 +389,7 @@ Generate Assessment
 
 <button
 class="btn"
-onclick="window.print()">
+onclick="printAssessment()">
 🖨 Print / Save PDF
 </button>
 
@@ -464,6 +464,17 @@ Floral • Citrus • Sweet
 
 <div class="tile">
 
+<h3>v2.6.3</h3>
+
+<ul>
+<li>Printable tasting scorecard updated to print only assessment</li>
+
+</ul>
+
+</div>
+
+<div class="tile">
+
 <h3>v2.6.2</h3>
 
 <ul>
@@ -508,9 +519,66 @@ Floral • Citrus • Sweet
 
 <footer>
 <span class="version-badge">
-221 Brews Brew Lab · v2.6.2
+221 Brews Brew Lab · v2.6.3
 </span>
 </footer>
+
+function printAssessment(){
+
+const assessment =
+document.getElementById('scorecardResult').innerHTML;
+
+const printWindow =
+window.open('', '_blank');
+
+printWindow.document.write(`
+
+<html>
+<head>
+
+<title>
+Coffee Tasting Assessment
+</title>
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    padding:30px;
+    color:#333;
+}
+
+.tile{
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:20px;
+}
+
+h2{
+    color:#6f4e37;
+}
+
+</style>
+
+</head>
+
+<body>
+
+${assessment}
+
+</body>
+
+</html>
+
+`);
+
+printWindow.document.close();
+
+printWindow.focus();
+
+printWindow.print();
+
+}
 
 <script>
 
