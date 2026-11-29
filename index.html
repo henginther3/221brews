@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>221 Brews Brew Lab</title>
+<title>221 Brews Brew Lab v2.6.0</title>
 
 <style>
+
 :root{
   --coffee:#6f4e37;
   --bg:#f5f1ea;
   --card:#ffffff;
-  --text:#333;
+  --text:#333333;
 }
 
 *{
@@ -37,7 +38,7 @@ header{
 }
 
 .container{
-  max-width:1200px;
+  max-width:1100px;
   margin:auto;
   padding:12px;
 }
@@ -62,15 +63,39 @@ header{
   border-radius:10px;
 }
 
+.metric{
+  text-align:center;
+}
+
+.metric-value{
+  font-size:1.8rem;
+  font-weight:bold;
+  color:var(--coffee);
+}
+
 .btn{
   width:100%;
   padding:14px;
-  margin:6px 0;
+  margin-top:8px;
   border:none;
   border-radius:10px;
   background:var(--coffee);
   color:white;
   cursor:pointer;
+}
+
+.btn:hover{
+  opacity:.95;
+}
+
+.nav-pill{
+  display:inline-block;
+  text-decoration:none;
+  padding:8px 15px;
+  margin:4px;
+  background:#e5d2c0;
+  color:#333;
+  border-radius:20px;
 }
 
 .badge{
@@ -81,14 +106,27 @@ header{
   border-radius:20px;
 }
 
-.metric{
-  text-align:center;
+input,
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ddd;
+  margin-top:6px;
+  margin-bottom:12px;
 }
 
-.metric-value{
-  font-size:1.8rem;
+input[type="range"]{
+  padding:0;
+}
+
+.version-badge{
+  background:var(--coffee);
+  color:white;
+  padding:10px 16px;
+  border-radius:999px;
   font-weight:bold;
-  color:var(--coffee);
 }
 
 .theme-btn{
@@ -104,44 +142,16 @@ header{
   cursor:pointer;
 }
 
-.nav-pill{
-  display:inline-block;
-  text-decoration:none;
-  padding:8px 15px;
-  margin:4px;
-  background:#e5d2c0;
-  color:#333;
-  border-radius:20px;
-}
-
-input[type="range"]{
-  width:100%;
-}
-
-input[type="text"],
-textarea{
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid #ddd;
-}
-
-.version-badge{
-  background:var(--coffee);
-  color:white;
-  padding:10px 16px;
-  border-radius:999px;
-  font-weight:bold;
-}
-
 footer{
   text-align:center;
   padding:24px;
 }
 
+/* Dark Mode */
+
 body.dark{
   background:#1b1b1b;
-  color:#f0f0f0;
+  color:#f5f5f5;
 }
 
 body.dark .card{
@@ -149,16 +159,12 @@ body.dark .card{
 }
 
 body.dark .tile{
-  background:#363636;
+  background:#383838;
 }
 
 body.dark .nav-pill{
   background:#444;
   color:white;
-}
-
-body.dark .badge{
-  background:#555;
 }
 
 body.dark .metric-value{
@@ -171,87 +177,72 @@ body.dark .metric-value{
     grid-template-columns:1fr;
   }
 
-  header h1{
-    font-size:1.8rem;
-  }
-
 }
+
 </style>
 </head>
 
 <body>
 
 <header>
-
 <h1>☕ 221 Brews</h1>
 <h2>Brew Lab</h2>
 <p>Explore • Taste • Brew</p>
-
 </header>
 
-<button id="themeToggle" class="theme-btn">
+<button class="theme-btn" id="themeToggle">
 🌙 Dark Mode
 </button>
 
 <div class="container">
 
 <div class="card">
-
 <h3>🚀 Quick Access</h3>
 
 <a href="#calculator" class="nav-pill">Calculator</a>
 <a href="#search" class="nav-pill">Bean Search</a>
 <a href="#timer" class="nav-pill">Timer</a>
+<a href="#flavour" class="nav-pill">Flavour</a>
 <a href="#scorecard" class="nav-pill">Scorecard</a>
 <a href="#recipes" class="nav-pill">Recipes</a>
-
 </div>
-
-<!-- Calculator -->
 
 <div class="card" id="calculator">
 
-<h2>☕ Brew Calculator (1:16.7)</h2>
+<h2>☕ Brew Calculator</h2>
 
-<input type="range"
-       min="10"
-       max="40"
-       value="15"
-       id="dose">
+<input
+type="range"
+min="10"
+max="40"
+value="15"
+id="dose">
 
 <div class="grid">
 
 <div class="tile metric">
 <h3>Dose</h3>
-<div id="doseVal" class="metric-value">
-15g
-</div>
+<div id="doseVal" class="metric-value">15g</div>
 </div>
 
 <div class="tile metric">
 <h3>Water</h3>
-<div id="yieldVal" class="metric-value">
-251g
-</div>
+<div id="yieldVal" class="metric-value">251g</div>
 </div>
 
 <div class="tile metric">
 <h3>Bloom</h3>
-<div id="bloomVal" class="metric-value">
-45g
-</div>
+<div id="bloomVal" class="metric-value">45g</div>
 </div>
 
 </div>
 
 <p>
-Temperature: 92–94°C<br>
-Grind: Medium-Fine
+Recommended Ratio: 1:16.7<br>
+Temperature: 92–94°C
 </p>
 
 </div>
-
-<!-- Search -->
 
 <div class="card" id="search">
 
@@ -260,28 +251,25 @@ Grind: Medium-Fine
 <input
 type="text"
 id="beanSearch"
-placeholder="Search Geisha, Bourbon, Ethiopia, Natural...">
+placeholder="Search Geisha, Kenya, Washed...">
 
-<div id="beanResult" style="margin-top:15px;">
+<div id="beanResult">
 Start typing to search.
 </div>
 
 </div>
 
-<!-- Timer -->
-
 <div class="card" id="timer">
 
 <h2>⏱️ V60 Brew Timer</h2>
 
-<div class="metric-value" id="timerDisplay">
+<div id="timerDisplay" class="metric-value">
 00:00
 </div>
 
-<div id="brewPhase"
-     style="margin-top:15px;font-weight:bold;">
+<p id="brewPhase">
 Ready to Brew
-</div>
+</p>
 
 <button class="btn" onclick="startTimer()">▶ Start</button>
 <button class="btn" onclick="pauseTimer()">⏸ Pause</button>
@@ -289,9 +277,7 @@ Ready to Brew
 
 </div>
 
-<!-- Flavour -->
-
-<div class="card">
+<div class="card" id="flavour">
 
 <h2>🎯 Flavour Explorer</h2>
 
@@ -300,17 +286,40 @@ Ready to Brew
 <button class="btn" onclick="showNotes('sweet')">🍯 Sweet</button>
 <button class="btn" onclick="showNotes('spice')">🌶 Spice</button>
 
-<div id="flavourNotes" style="margin-top:15px;">
+<div id="flavourNotes" style="margin-top:12px;">
 Choose a flavour category.
 </div>
 
 </div>
 
-<!-- Scorecard -->
-
 <div class="card" id="scorecard">
 
 <h2>📝 Coffee Tasting Scorecard</h2>
+
+<label>Coffee Name</label>
+<input type="text" id="coffeeName">
+
+<label>Origin</label>
+<input type="text" id="origin">
+
+<label>Varietal</label>
+<input type="text" id="varietal">
+
+<label>Processing Method</label>
+<select id="processing">
+<option>Washed</option>
+<option>Natural</option>
+<option>Honey</option>
+<option>Anaerobic</option>
+</select>
+
+<label>Roast Level</label>
+<select id="roastLevel">
+<option>Light</option>
+<option>Light-Medium</option>
+<option>Medium</option>
+<option>Medium-Dark</option>
+</select>
 
 <label>Acidity</label>
 <input type="range" min="1" max="5" value="3" id="acidity">
@@ -326,11 +335,13 @@ Choose a flavour category.
 
 <label>Flavour Notes</label>
 
-<textarea id="tasteNotes"
+<textarea
+id="tasteNotes"
 rows="4"
-placeholder="e.g. Jasmine, Orange, Honey"></textarea>
+placeholder="Jasmine, Orange, Honey"></textarea>
 
-<button class="btn"
+<button
+class="btn"
 onclick="generateScorecard()">
 Generate Assessment
 </button>
@@ -338,8 +349,6 @@ Generate Assessment
 <div id="scorecardResult"></div>
 
 </div>
-
-<!-- Varietals -->
 
 <div class="card">
 
@@ -359,7 +368,7 @@ Berry • Blackcurrant • Bright Acidity
 
 <div class="tile">
 <h3>Bourbon</h3>
-Red Fruit • Caramel • Chocolate
+Chocolate • Caramel • Red Fruit
 </div>
 
 <div class="tile">
@@ -370,8 +379,6 @@ Floral • Citrus • Sweet
 </div>
 
 </div>
-
-<!-- Recipes -->
 
 <div class="card" id="recipes">
 
@@ -389,48 +396,34 @@ Floral • Citrus • Sweet
 <div class="tile">
 <h3>Light Roast</h3>
 15g → 255g<br>
-94°C<br>
-Floral & Citrus
+94°C
 </div>
 
 <div class="tile">
 <h3>Sweet Profile</h3>
 18g → 300g<br>
-91°C<br>
-Chocolate & Caramel
+91°C
 </div>
 
 </div>
 
 </div>
-
-<!-- Release Notes -->
 
 <div class="card">
 
 <details>
 
-<summary>
-📋 Release Notes
-</summary>
+<summary>📋 Release Notes</summary>
 
 <div class="tile">
-
-<h3>v2.5.0</h3>
-
+<h3>v2.6.0</h3>
 <ul>
-<li>Coffee bean search engine</li>
-<li>V60 brew timer</li>
-<li>Bloom countdown</li>
-<li>Coffee tasting scorecard</li>
-</ul>
-
-</div>
-
-<div class="tile">
-<h3>v2.2.1</h3>
-<ul>
-<li>Blank page fix</li>
+<li>Enhanced scorecard</li>
+<li>Coffee Name field</li>
+<li>Origin field</li>
+<li>Varietal field</li>
+<li>Processing Method field</li>
+<li>Roast Level field</li>
 </ul>
 </div>
 
@@ -441,11 +434,9 @@ Chocolate & Caramel
 </div>
 
 <footer>
-
 <span class="version-badge">
-221 Brews Brew Lab · v2.5.0
+221 Brews Brew Lab · v2.6.0
 </span>
-
 </footer>
 
 <script>
@@ -459,23 +450,17 @@ function updateCalculator(){
 const d=parseInt(dose.value);
 
 document.getElementById('doseVal').textContent=d+'g';
-
-document.getElementById('yieldVal').textContent=
-Math.round(d*16.7)+'g';
-
-document.getElementById('bloomVal').textContent=
-Math.round(d*3)+'g';
+document.getElementById('yieldVal').textContent=Math.round(d*16.7)+'g';
+document.getElementById('bloomVal').textContent=Math.round(d*3)+'g';
 
 }
 
 dose.addEventListener('input',updateCalculator);
-
 updateCalculator();
 
 /* Dark Mode */
 
-const toggle=
-document.getElementById('themeToggle');
+const toggle=document.getElementById('themeToggle');
 
 if(localStorage.getItem('theme')==='dark'){
 document.body.classList.add('dark');
@@ -499,80 +484,53 @@ toggle.textContent='🌙 Dark Mode';
 /* Bean Search */
 
 const beans=[
-
 {
 name:"Geisha",
 origin:"Panama",
 processing:"Washed",
-notes:"Jasmine, Bergamot, Stone Fruit"
+notes:"Jasmine, Bergamot"
 },
-
 {
 name:"SL28",
 origin:"Kenya",
 processing:"Washed",
 notes:"Blackcurrant, Berry"
 },
-
 {
 name:"Bourbon",
 origin:"Rwanda",
 processing:"Natural",
 notes:"Chocolate, Caramel"
-},
-
-{
-name:"Typica",
-origin:"Latin America",
-processing:"Washed",
-notes:"Floral, Citrus"
 }
-
 ];
 
-document
-.getElementById('beanSearch')
-.addEventListener('input',function(){
+document.getElementById('beanSearch').addEventListener('input',function(){
 
-const term=
-this.value.toLowerCase();
+const term=this.value.toLowerCase();
 
-const result=
-document.getElementById('beanResult');
-
-const matches=
-beans.filter(b=>
-
-b.name.toLowerCase().includes(term) ||
-b.origin.toLowerCase().includes(term) ||
-b.processing.toLowerCase().includes(term)
-
+const matches=beans.filter(bean=>
+bean.name.toLowerCase().includes(term) ||
+bean.origin.toLowerCase().includes(term) ||
+bean.processing.toLowerCase().includes(term)
 );
 
-if(term===''){
-result.innerHTML='Start typing to search.';
+if(term===""){
+document.getElementById('beanResult').innerHTML='Start typing to search.';
 return;
 }
 
-if(matches.length===0){
-result.innerHTML='No matches found.';
-return;
-}
-
-result.innerHTML=
-matches.map(bean=>`
-
-<div class="tile">
-
+document.getElementById('beanResult').innerHTML=
+matches.length ?
+matches.map(bean =>
+`<div class="tile">
 <h3>${bean.name}</h3>
-
 Origin: ${bean.origin}<br>
 Processing: ${bean.processing}<br>
 Notes: ${bean.notes}
-
-</div>
-
-`).join('');
+</div>`
+).join('')
+:
+'No matches found.';
 
 });
 
@@ -581,175 +539,88 @@ Notes: ${bean.notes}
 function showNotes(type){
 
 const flavours={
-
-fruity:[
-'Blueberry',
-'Orange',
-'Lemon'
-],
-
-floral:[
-'Jasmine',
-'Rose',
-'Chamomile'
-],
-
-sweet:[
-'Honey',
-'Caramel',
-'Chocolate'
-],
-
-spice:[
-'Cinnamon',
-'Clove',
-'Nutmeg'
-]
-
+fruity:['Blueberry','Orange','Lemon'],
+floral:['Jasmine','Rose','Chamomile'],
+sweet:['Honey','Caramel','Chocolate'],
+spice:['Cinnamon','Clove','Nutmeg']
 };
 
-document.getElementById(
-'flavourNotes'
-).innerHTML=
-
+document.getElementById('flavourNotes').innerHTML=
 flavours[type]
-.map(
-n=>`<span class="badge">${n}</span>`
-)
+.map(note=>`<span class="badge">${note}</span>`)
 .join('');
 
 }
 
 /* Timer */
 
-let brewSeconds=0;
-let brewInterval=null;
+let seconds=0;
+let interval=null;
 
 function updateTimer(){
 
-const mins=
-String(
-Math.floor(brewSeconds/60)
-).padStart(2,'0');
+const mins=String(Math.floor(seconds/60)).padStart(2,'0');
+const secs=String(seconds%60).padStart(2,'0');
 
-const secs=
-String(
-brewSeconds%60
-).padStart(2,'0');
-
-document.getElementById(
-'timerDisplay'
-).textContent=
+document.getElementById('timerDisplay').textContent=
 mins+':'+secs;
-
-const phase=
-document.getElementById(
-'brewPhase'
-);
-
-if(brewSeconds<45){
-phase.textContent=
-'🌸 Bloom Phase';
-}
-else if(brewSeconds<120){
-phase.textContent=
-'💧 Main Pour';
-}
-else if(brewSeconds<180){
-phase.textContent=
-'⏳ Drawdown';
-}
-else{
-phase.textContent=
-'✅ Brew Complete';
-}
 
 }
 
 function startTimer(){
+if(interval) return;
 
-if(brewInterval)return;
-
-brewInterval=
-setInterval(()=>{
-
-brewSeconds++;
+interval=setInterval(()=>{
+seconds++;
 updateTimer();
-
 },1000);
-
 }
 
 function pauseTimer(){
-
-clearInterval(
-brewInterval
-);
-
-brewInterval=null;
-
+clearInterval(interval);
+interval=null;
 }
 
 function resetTimer(){
-
 pauseTimer();
-
-brewSeconds=0;
-
+seconds=0;
 updateTimer();
-
 }
-
-updateTimer();
 
 /* Scorecard */
 
 function generateScorecard(){
 
-const acidity=
-document.getElementById(
-'acidity'
-).value;
+const coffeeName=document.getElementById('coffeeName').value || 'Unnamed Coffee';
+const origin=document.getElementById('origin').value || 'Not Specified';
+const varietal=document.getElementById('varietal').value || 'Unknown';
 
-const sweetness=
-document.getElementById(
-'sweetness'
-).value;
+document.getElementById('scorecardResult').innerHTML=
 
-const body=
-document.getElementById(
-'body'
-).value;
+`<div class="tile">
 
-const aftertaste=
-document.getElementById(
-'aftertaste'
-).value;
+<h3>☕ Coffee Assessment</h3>
 
-const notes=
-document.getElementById(
-'tasteNotes'
-).value;
+<p><strong>Coffee:</strong> ${coffeeName}</p>
+<p><strong>Origin:</strong> ${origin}</p>
+<p><strong>Varietal:</strong> ${varietal}</p>
+<p><strong>Processing:</strong> ${document.getElementById('processing').value}</p>
+<p><strong>Roast:</strong> ${document.getElementById('roastLevel').value}</p>
 
-document.getElementById(
-'scorecardResult'
-).innerHTML=
+<hr>
 
-`
-<div class="tile">
+<p>Acidity: ${document.getElementById('acidity').value}/5</p>
+<p>Sweetness: ${document.getElementById('sweetness').value}/5</p>
+<p>Body: ${document.getElementById('body').value}/5</p>
+<p>Aftertaste: ${document.getElementById('aftertaste').value}/5</p>
 
-<h3>☕ Cup Assessment</h3>
+<hr>
 
-Acidity: ${acidity}/5<br>
-Sweetness: ${sweetness}/5<br>
-Body: ${body}/5<br>
-Aftertaste: ${aftertaste}/5<br><br>
+<p><strong>Notes:</strong></p>
 
-<strong>Notes:</strong><br>
-${notes || 'No notes entered'}
+<p>${document.getElementById('tasteNotes').value || 'No notes entered'}</p>
 
-</div>
-`;
+</div>`;
 
 }
 
