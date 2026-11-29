@@ -360,10 +360,11 @@ Ready to Brew
 
 <h2>🎯 Flavour Explorer</h2>
 
-<button class="btn" onclick="showNotes('fruity')">🍓 Fruity</button>
-<button class="btn" onclick="showNotes('floral')">🌸 Floral</button>
-<button class="btn" onclick="showNotes('sweet')">🍯 Sweet</button>
-<button class="btn" onclick="showNotes('spice')">🌶 Spice</button>
+<button class="btn" onclick="showNotes('Fruity')">🍓 Fruity</button>
+<button class="btn" onclick="showNotes('Floral')">🌸 Floral</button>
+<button class="btn" onclick="showNotes('Sweet')">🍯 Sweet</button>
+<button class="btn" onclick="showNotes('Spice')">🌶 Spice</button>
+<button class="btn" onclick="showNotes('Roasted')">♨️ Spice</button>
 
 <div id="flavourNotes" style="margin-top:12px;">
 Choose a flavour category.
@@ -390,6 +391,7 @@ Choose a flavour category.
 <option>Natural</option>
 <option>Honey</option>
 <option>Anaerobic</option>
+<option>Maceration</option>
 </select>
 
 <label>Roast Level</label>
@@ -417,7 +419,7 @@ Choose a flavour category.
 <textarea
 id="tasteNotes"
 rows="4"
-placeholder="Jasmine, Orange, Honey"></textarea>
+placeholder="Jasmine, Orange, Honey, Chocolate"></textarea>
 
 <button
 class="btn"
@@ -709,7 +711,13 @@ name:"Bourbon",
 origin:"Rwanda",
 processing:"Natural",
 notes:"Chocolate, Caramel"
-}
+},
+{
+name:"Caturra",
+origin:"Honduras",
+processing:"Washed",
+notes:"Chocolate, Tangerine, Marzipan"
+},
 ];
 
 document.getElementById('beanSearch').addEventListener('input',function(){
@@ -747,10 +755,11 @@ Notes: ${bean.notes}
 function showNotes(type){
 
 const flavours={
-fruity:['Blueberry','Orange','Lemon'],
-floral:['Jasmine','Rose','Chamomile'],
-sweet:['Honey','Caramel','Chocolate'],
-spice:['Cinnamon','Clove','Nutmeg']
+Fruity:['Blueberry','Strawberry','Raisin','Cherry','Apple','Grape','Orange','Lemon'],
+Floral:['Jasmine','Rose','Chamomile','Black Tea'],
+Sweet:['Honey','Caramel','Chocolate','Molasses','Vanilla'],
+Spice:['Cinnamon','Clove','Nutmeg','Pepper']
+Roasted:['Malt','Smoky','Ashy','Tobacco']
 };
 
 document.getElementById('flavourNotes').innerHTML=
