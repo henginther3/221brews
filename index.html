@@ -7,168 +7,184 @@
 <title>221 Brews Brew Lab</title>
 
 <style>
-
 :root{
---coffee:#6f4e37;
---bg:#f5f1ea;
---card:#ffffff;
---text:#333;
+  --coffee:#6f4e37;
+  --bg:#f5f1ea;
+  --card:#ffffff;
+  --text:#333;
 }
 
 *{
-box-sizing:border-box;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
 }
 
 body{
-margin:0;
-font-family:Segoe UI,Arial,sans-serif;
-background:var(--bg);
-color:var(--text);
+  margin:0;
+  font-family:Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
 
 header{
-background:var(--coffee);
-color:white;
-text-align:center;
-padding:24px;
+  background:var(--coffee);
+  color:white;
+  text-align:center;
+  padding:24px;
 }
 
 .container{
-max-width:1200px;
-margin:auto;
-padding:12px;
+  max-width:1200px;
+  margin:auto;
+  padding:12px;
 }
 
 .card{
-background:var(--card);
-padding:18px;
-margin:14px 0;
-border-radius:12px;
-box-shadow:0 2px 8px rgba(0,0,0,.08);
+  background:var(--card);
+  padding:18px;
+  margin:14px 0;
+  border-radius:12px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:12px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
 }
 
 .tile{
-background:#faf7f2;
-padding:14px;
-border-radius:10px;
+  background:#faf7f2;
+  padding:14px;
+  border-radius:10px;
 }
 
 .btn{
-width:100%;
-padding:14px;
-margin:6px 0;
-border:none;
-border-radius:10px;
-background:var(--coffee);
-color:white;
-cursor:pointer;
-font-size:16px;
+  width:100%;
+  padding:14px;
+  margin:6px 0;
+  border:none;
+  border-radius:10px;
+  background:var(--coffee);
+  color:white;
+  cursor:pointer;
 }
 
 .badge{
-display:inline-block;
-padding:6px 12px;
-margin:4px;
-background:#e5d2c0;
-border-radius:20px;
+  display:inline-block;
+  padding:6px 12px;
+  margin:4px;
+  background:#e5d2c0;
+  border-radius:20px;
 }
 
 .metric{
-text-align:center;
+  text-align:center;
 }
 
 .metric-value{
-font-size:1.6rem;
-font-weight:bold;
-color:var(--coffee);
-}
-
-.nav-pill{
-display:inline-block;
-padding:8px 15px;
-margin:4px;
-background:#e5d2c0;
-border-radius:20px;
-text-decoration:none;
-color:#333;
+  font-size:1.8rem;
+  font-weight:bold;
+  color:var(--coffee);
 }
 
 .theme-btn{
-position:fixed;
-right:20px;
-bottom:20px;
-z-index:999;
-border:none;
-padding:12px 16px;
-border-radius:30px;
-background:var(--coffee);
-color:white;
-cursor:pointer;
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:999;
+  border:none;
+  border-radius:30px;
+  padding:12px 16px;
+  background:var(--coffee);
+  color:white;
+  cursor:pointer;
+}
+
+.nav-pill{
+  display:inline-block;
+  text-decoration:none;
+  padding:8px 15px;
+  margin:4px;
+  background:#e5d2c0;
+  color:#333;
+  border-radius:20px;
+}
+
+input[type="range"]{
+  width:100%;
+}
+
+input[type="text"],
+textarea{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:1px solid #ddd;
 }
 
 .version-badge{
-background:var(--coffee);
-color:white;
-padding:10px 16px;
-border-radius:999px;
-font-weight:bold;
+  background:var(--coffee);
+  color:white;
+  padding:10px 16px;
+  border-radius:999px;
+  font-weight:bold;
 }
 
 footer{
-text-align:center;
-padding:20px;
+  text-align:center;
+  padding:24px;
 }
 
 body.dark{
-background:#1b1b1b;
-color:#f4f4f4;
+  background:#1b1b1b;
+  color:#f0f0f0;
 }
 
 body.dark .card{
-background:#292929;
+  background:#292929;
 }
 
 body.dark .tile{
-background:#383838;
+  background:#363636;
 }
 
 body.dark .nav-pill{
-background:#444;
-color:white;
+  background:#444;
+  color:white;
+}
+
+body.dark .badge{
+  background:#555;
 }
 
 body.dark .metric-value{
-color:#d8b08a;
+  color:#d8b08a;
 }
 
 @media(max-width:768px){
 
-.grid{
-grid-template-columns:1fr;
-}
+  .grid{
+    grid-template-columns:1fr;
+  }
 
-header h1{
-font-size:1.8rem;
-}
+  header h1{
+    font-size:1.8rem;
+  }
 
 }
-
 </style>
 </head>
+
 <body>
 
 <header>
 
 <h1>☕ 221 Brews</h1>
-
 <h2>Brew Lab</h2>
-
 <p>Explore • Taste • Brew</p>
 
 </header>
@@ -184,62 +200,148 @@ font-size:1.8rem;
 <h3>🚀 Quick Access</h3>
 
 <a href="#calculator" class="nav-pill">Calculator</a>
-<a href="#flavour" class="nav-pill">Flavour Wheel</a>
-<a href="#varietals" class="nav-pill">Varietals</a>
+<a href="#search" class="nav-pill">Bean Search</a>
+<a href="#timer" class="nav-pill">Timer</a>
+<a href="#scorecard" class="nav-pill">Scorecard</a>
 <a href="#recipes" class="nav-pill">Recipes</a>
 
 </div>
 
+<!-- Calculator -->
 
 <div class="card" id="calculator">
 
 <h2>☕ Brew Calculator (1:16.7)</h2>
 
-<input type="range" min="10" max="40" value="15" id="dose" style="width:100%;">
+<input type="range"
+       min="10"
+       max="40"
+       value="15"
+       id="dose">
 
 <div class="grid">
 
 <div class="tile metric">
 <h3>Dose</h3>
-<div class="metric-value" id="doseVal">15g</div>
+<div id="doseVal" class="metric-value">
+15g
+</div>
 </div>
 
 <div class="tile metric">
 <h3>Water</h3>
-<div class="metric-value" id="yieldVal">251g</div>
+<div id="yieldVal" class="metric-value">
+251g
+</div>
 </div>
 
 <div class="tile metric">
 <h3>Bloom</h3>
-<div class="metric-value" id="bloomVal">45g</div>
+<div id="bloomVal" class="metric-value">
+45g
+</div>
 </div>
 
 </div>
 
 <p>
 Temperature: 92–94°C<br>
-Grind: Medium-Fine<br>
-Ratio: 1:16.7
+Grind: Medium-Fine
 </p>
 
 </div>
 
-<div class="card" id="flavour">
+<!-- Search -->
 
-<h2>🎯 Interactive Flavour Explorer</h2>
+<div class="card" id="search">
+
+<h2>🔍 Coffee Bean Search</h2>
+
+<input
+type="text"
+id="beanSearch"
+placeholder="Search Geisha, Bourbon, Ethiopia, Natural...">
+
+<div id="beanResult" style="margin-top:15px;">
+Start typing to search.
+</div>
+
+</div>
+
+<!-- Timer -->
+
+<div class="card" id="timer">
+
+<h2>⏱️ V60 Brew Timer</h2>
+
+<div class="metric-value" id="timerDisplay">
+00:00
+</div>
+
+<div id="brewPhase"
+     style="margin-top:15px;font-weight:bold;">
+Ready to Brew
+</div>
+
+<button class="btn" onclick="startTimer()">▶ Start</button>
+<button class="btn" onclick="pauseTimer()">⏸ Pause</button>
+<button class="btn" onclick="resetTimer()">🔄 Reset</button>
+
+</div>
+
+<!-- Flavour -->
+
+<div class="card">
+
+<h2>🎯 Flavour Explorer</h2>
 
 <button class="btn" onclick="showNotes('fruity')">🍓 Fruity</button>
 <button class="btn" onclick="showNotes('floral')">🌸 Floral</button>
 <button class="btn" onclick="showNotes('sweet')">🍯 Sweet</button>
 <button class="btn" onclick="showNotes('spice')">🌶 Spice</button>
 
-<div id="flavourNotes" style="margin-top:12px;">
+<div id="flavourNotes" style="margin-top:15px;">
 Choose a flavour category.
 </div>
 
 </div>
 
-<div class="card" id="varietals">
+<!-- Scorecard -->
+
+<div class="card" id="scorecard">
+
+<h2>📝 Coffee Tasting Scorecard</h2>
+
+<label>Acidity</label>
+<input type="range" min="1" max="5" value="3" id="acidity">
+
+<label>Sweetness</label>
+<input type="range" min="1" max="5" value="3" id="sweetness">
+
+<label>Body</label>
+<input type="range" min="1" max="5" value="3" id="body">
+
+<label>Aftertaste</label>
+<input type="range" min="1" max="5" value="3" id="aftertaste">
+
+<label>Flavour Notes</label>
+
+<textarea id="tasteNotes"
+rows="4"
+placeholder="e.g. Jasmine, Orange, Honey"></textarea>
+
+<button class="btn"
+onclick="generateScorecard()">
+Generate Assessment
+</button>
+
+<div id="scorecardResult"></div>
+
+</div>
+
+<!-- Varietals -->
+
+<div class="card">
 
 <h2>🌱 Coffee Varietals</h2>
 
@@ -247,64 +349,29 @@ Choose a flavour category.
 
 <div class="tile">
 <h3>Geisha</h3>
-🌸 Jasmine<br>
-🍋 Bergamot<br>
-🍑 Stone Fruit
+Jasmine • Bergamot • Stone Fruit
 </div>
 
 <div class="tile">
 <h3>SL28</h3>
-🫐 Blackcurrant<br>
-🍓 Berry<br>
-⚡ Bright Acidity
+Berry • Blackcurrant • Bright Acidity
 </div>
 
 <div class="tile">
 <h3>Bourbon</h3>
-🍒 Red Fruit<br>
-🍯 Caramel<br>
-🍫 Chocolate
+Red Fruit • Caramel • Chocolate
 </div>
 
 <div class="tile">
 <h3>Typica</h3>
-🌸 Floral<br>
-🍋 Citrus
+Floral • Citrus • Sweet
 </div>
 
 </div>
 
 </div>
 
-<div class="card">
-
-<h2>⚙️ Processing Methods</h2>
-
-<div class="grid">
-
-<div class="tile">
-<h3>Washed</h3>
-Clean • Bright • Transparent
-</div>
-
-<div class="tile">
-<h3>Natural</h3>
-Fruit Forward • Sweet • Heavy Body
-</div>
-
-<div class="tile">
-<h3>Honey</h3>
-Sweet • Balanced
-</div>
-
-<div class="tile">
-<h3>Anaerobic</h3>
-Winey • Complex • Tropical
-</div>
-
-</div>
-
-</div>
+<!-- Recipes -->
 
 <div class="card" id="recipes">
 
@@ -337,6 +404,8 @@ Chocolate & Caramel
 
 </div>
 
+<!-- Release Notes -->
+
 <div class="card">
 
 <details>
@@ -347,27 +416,22 @@ Chocolate & Caramel
 
 <div class="tile">
 
-<h3>v2.2.1</h3>
+<h3>v2.5.0</h3>
 
 <ul>
-<li>Fixed blank page issue</li>
-<li>Simplified flavour explorer</li>
-<li>Improved stability</li>
-<li>Retained mobile layout improvements</li>
+<li>Coffee bean search engine</li>
+<li>V60 brew timer</li>
+<li>Bloom countdown</li>
+<li>Coffee tasting scorecard</li>
 </ul>
 
 </div>
 
 <div class="tile">
-
-<h3>v2.2.0</h3>
-
+<h3>v2.2.1</h3>
 <ul>
-<li>Mobile UX overhaul</li>
-<li>Quick navigation</li>
-<li>Floating dark mode</li>
+<li>Blank page fix</li>
 </ul>
-
 </div>
 
 </details>
@@ -379,73 +443,315 @@ Chocolate & Caramel
 <footer>
 
 <span class="version-badge">
-221 Brews Brew Lab · v2.2.1
+221 Brews Brew Lab · v2.5.0
 </span>
 
 </footer>
 
 <script>
 
-const dose=document.getElementById("dose");
+/* Calculator */
+
+const dose=document.getElementById('dose');
 
 function updateCalculator(){
 
-const value=parseInt(dose.value);
+const d=parseInt(dose.value);
 
-document.getElementById("doseVal").textContent=value+"g";
-document.getElementById("yieldVal").textContent=Math.round(value*16.7)+"g";
-document.getElementById("bloomVal").textContent=Math.round(value*3)+"g";
+document.getElementById('doseVal').textContent=d+'g';
+
+document.getElementById('yieldVal').textContent=
+Math.round(d*16.7)+'g';
+
+document.getElementById('bloomVal').textContent=
+Math.round(d*3)+'g';
 
 }
 
-dose.addEventListener("input",updateCalculator);
+dose.addEventListener('input',updateCalculator);
+
 updateCalculator();
+
+/* Dark Mode */
+
+const toggle=
+document.getElementById('themeToggle');
+
+if(localStorage.getItem('theme')==='dark'){
+document.body.classList.add('dark');
+toggle.textContent='☀️ Light Mode';
+}
+
+toggle.addEventListener('click',()=>{
+
+document.body.classList.toggle('dark');
+
+if(document.body.classList.contains('dark')){
+localStorage.setItem('theme','dark');
+toggle.textContent='☀️ Light Mode';
+}else{
+localStorage.setItem('theme','light');
+toggle.textContent='🌙 Dark Mode';
+}
+
+});
+
+/* Bean Search */
+
+const beans=[
+
+{
+name:"Geisha",
+origin:"Panama",
+processing:"Washed",
+notes:"Jasmine, Bergamot, Stone Fruit"
+},
+
+{
+name:"SL28",
+origin:"Kenya",
+processing:"Washed",
+notes:"Blackcurrant, Berry"
+},
+
+{
+name:"Bourbon",
+origin:"Rwanda",
+processing:"Natural",
+notes:"Chocolate, Caramel"
+},
+
+{
+name:"Typica",
+origin:"Latin America",
+processing:"Washed",
+notes:"Floral, Citrus"
+}
+
+];
+
+document
+.getElementById('beanSearch')
+.addEventListener('input',function(){
+
+const term=
+this.value.toLowerCase();
+
+const result=
+document.getElementById('beanResult');
+
+const matches=
+beans.filter(b=>
+
+b.name.toLowerCase().includes(term) ||
+b.origin.toLowerCase().includes(term) ||
+b.processing.toLowerCase().includes(term)
+
+);
+
+if(term===''){
+result.innerHTML='Start typing to search.';
+return;
+}
+
+if(matches.length===0){
+result.innerHTML='No matches found.';
+return;
+}
+
+result.innerHTML=
+matches.map(bean=>`
+
+<div class="tile">
+
+<h3>${bean.name}</h3>
+
+Origin: ${bean.origin}<br>
+Processing: ${bean.processing}<br>
+Notes: ${bean.notes}
+
+</div>
+
+`).join('');
+
+});
+
+/* Flavour */
 
 function showNotes(type){
 
-const container=document.getElementById("flavourNotes");
-
 const flavours={
-fruity:["Blueberry","Strawberry","Orange","Lemon"],
-floral:["Jasmine","Rose","Chamomile"],
-sweet:["Honey","Caramel","Chocolate"],
-spice:["Cinnamon","Clove","Nutmeg"]
+
+fruity:[
+'Blueberry',
+'Orange',
+'Lemon'
+],
+
+floral:[
+'Jasmine',
+'Rose',
+'Chamomile'
+],
+
+sweet:[
+'Honey',
+'Caramel',
+'Chocolate'
+],
+
+spice:[
+'Cinnamon',
+'Clove',
+'Nutmeg'
+]
+
 };
 
-container.innerHTML="";
+document.getElementById(
+'flavourNotes'
+).innerHTML=
 
-flavours[type].forEach(function(note){
-
-const span=document.createElement("span");
-span.className="badge";
-span.textContent=note;
-
-container.appendChild(span);
-
-});
+flavours[type]
+.map(
+n=>`<span class="badge">${n}</span>`
+)
+.join('');
 
 }
 
-const toggle=document.getElementById("themeToggle");
+/* Timer */
 
-if(localStorage.getItem("theme")==="dark"){
-document.body.classList.add("dark");
-toggle.textContent="☀️ Light Mode";
+let brewSeconds=0;
+let brewInterval=null;
+
+function updateTimer(){
+
+const mins=
+String(
+Math.floor(brewSeconds/60)
+).padStart(2,'0');
+
+const secs=
+String(
+brewSeconds%60
+).padStart(2,'0');
+
+document.getElementById(
+'timerDisplay'
+).textContent=
+mins+':'+secs;
+
+const phase=
+document.getElementById(
+'brewPhase'
+);
+
+if(brewSeconds<45){
+phase.textContent=
+'🌸 Bloom Phase';
+}
+else if(brewSeconds<120){
+phase.textContent=
+'💧 Main Pour';
+}
+else if(brewSeconds<180){
+phase.textContent=
+'⏳ Drawdown';
+}
+else{
+phase.textContent=
+'✅ Brew Complete';
 }
 
-toggle.addEventListener("click",function(){
-
-document.body.classList.toggle("dark");
-
-if(document.body.classList.contains("dark")){
-localStorage.setItem("theme","dark");
-toggle.textContent="☀️ Light Mode";
-}else{
-localStorage.setItem("theme","light");
-toggle.textContent="🌙 Dark Mode";
 }
 
-});
+function startTimer(){
+
+if(brewInterval)return;
+
+brewInterval=
+setInterval(()=>{
+
+brewSeconds++;
+updateTimer();
+
+},1000);
+
+}
+
+function pauseTimer(){
+
+clearInterval(
+brewInterval
+);
+
+brewInterval=null;
+
+}
+
+function resetTimer(){
+
+pauseTimer();
+
+brewSeconds=0;
+
+updateTimer();
+
+}
+
+updateTimer();
+
+/* Scorecard */
+
+function generateScorecard(){
+
+const acidity=
+document.getElementById(
+'acidity'
+).value;
+
+const sweetness=
+document.getElementById(
+'sweetness'
+).value;
+
+const body=
+document.getElementById(
+'body'
+).value;
+
+const aftertaste=
+document.getElementById(
+'aftertaste'
+).value;
+
+const notes=
+document.getElementById(
+'tasteNotes'
+).value;
+
+document.getElementById(
+'scorecardResult'
+).innerHTML=
+
+`
+<div class="tile">
+
+<h3>☕ Cup Assessment</h3>
+
+Acidity: ${acidity}/5<br>
+Sweetness: ${sweetness}/5<br>
+Body: ${body}/5<br>
+Aftertaste: ${aftertaste}/5<br><br>
+
+<strong>Notes:</strong><br>
+${notes || 'No notes entered'}
+
+</div>
+`;
+
+}
 
 </script>
 
