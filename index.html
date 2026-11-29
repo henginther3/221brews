@@ -523,10 +523,24 @@ Floral • Citrus • Sweet
 </span>
 </footer>
 
+<script>
+
+/* Print Asessment */
+
 function printAssessment(){
 
-const assessment =
-document.getElementById('scorecardResult').innerHTML;
+const result =
+document.getElementById('scorecardResult');
+
+if(!result || result.innerHTML.trim()===''){
+
+alert(
+'Please generate an assessment first.'
+);
+
+return;
+
+}
 
 const printWindow =
 window.open('', '_blank');
@@ -534,6 +548,7 @@ window.open('', '_blank');
 printWindow.document.write(`
 
 <html>
+
 <head>
 
 <title>
@@ -543,19 +558,19 @@ Coffee Tasting Assessment
 <style>
 
 body{
-    font-family:Arial,sans-serif;
-    padding:30px;
-    color:#333;
+font-family:Arial,sans-serif;
+padding:30px;
+color:#333;
 }
 
 .tile{
-    border:1px solid #ddd;
-    border-radius:10px;
-    padding:20px;
+border:1px solid #ddd;
+padding:20px;
+border-radius:10px;
 }
 
 h2{
-    color:#6f4e37;
+color:#6f4e37;
 }
 
 </style>
@@ -564,7 +579,7 @@ h2{
 
 <body>
 
-${assessment}
+${result.innerHTML}
 
 </body>
 
@@ -579,8 +594,6 @@ printWindow.focus();
 printWindow.print();
 
 }
-
-<script>
 
 /* Calculator */
 
