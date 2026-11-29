@@ -364,7 +364,7 @@ Ready to Brew
 <button class="btn" onclick="showNotes('Floral')">🌸 Floral</button>
 <button class="btn" onclick="showNotes('Sweet')">🍯 Sweet</button>
 <button class="btn" onclick="showNotes('Spice')">🌶 Spice</button>
-<button class="btn" onclick="showNotes('Roasted')">♨️ Spice</button>
+<button class="btn" onclick="showNotes('Roasted')">♨️ Roasted</button>
 
 <div id="flavourNotes" style="margin-top:12px;">
 Choose a flavour category.
@@ -717,7 +717,7 @@ name:"Caturra",
 origin:"Honduras",
 processing:"Washed",
 notes:"Chocolate, Tangerine, Marzipan"
-},
+}
 ];
 
 document.getElementById('beanSearch').addEventListener('input',function(){
@@ -755,11 +755,11 @@ Notes: ${bean.notes}
 function showNotes(type){
 
 const flavours={
-Fruity:['Blueberry','Strawberry','Raisin','Cherry','Apple','Grape','Orange','Lemon'],
-Floral:['Jasmine','Rose','Chamomile','Black Tea'],
-Sweet:['Honey','Caramel','Chocolate','Molasses','Vanilla'],
-Spice:['Cinnamon','Clove','Nutmeg','Pepper']
-Roasted:['Malt','Smoky','Ashy','Tobacco']
+fruity:['Strawberry','Cherry','Grape','Orange'],
+floral:['Jasmine','Rose','Chamomile','Black Tea'],
+sweet:['Honey','Caramel','Chocolate','Molasses','Vanilla'],
+spice:['Cinnamon','Clove','Nutmeg','Pepper']
+roasted:['Malt','Smoky','Ashy','Tobacco']
 };
 
 document.getElementById('flavourNotes').innerHTML=
